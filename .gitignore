@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Environment & Secrets
+.env
+*.env
+!.env.example
+*.key
+*.pem
+
+# Databases & Storage
+*.db
+*.sqlite
+*.sqlite3
+storage/uploads/*
+!storage/uploads/.gitkeep
+backend/storage/*
+
+# ML Artifacts / Large Weights
+ml_pipeline/model_registry/*.pt
+ml_pipeline/model_registry/*.bin
+ml_pipeline/model_registry/*.safetensors
+ml_pipeline/datasets/*.csv
+ml_pipeline/datasets/*.wav
+ml_pipeline/datasets/*.mp3
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
