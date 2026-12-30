@@ -2,6 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+@layer base {
+  body {
+    @apply font-sans bg-primary-canvas text-secondary-body;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2 {
+    @apply font-heading text-secondary-heading tracking-tight;
+  }
+
+  h3, h4 {
+    @apply font-sans font-semibold text-secondary-heading;
+  }
+}
+
+@layer components {
+  .btn-tertiary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-tertiary-base hover:bg-tertiary-hover active:bg-tertiary-active text-primary-surface font-medium text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+
+  .btn-secondary-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-primary-border bg-primary-surface hover:bg-primary-subtle text-secondary-heading font-medium text-sm px-4 py-2 transition-colors;
+  }
+
+  .surface-card {
+    @apply bg-primary-surface rounded-xl border border-primary-border shadow-[0_1px_2px_rgba(25,34,32,0.04)];
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-primary-border bg-primary-surface px-3 py-2 text-sm text-secondary-heading placeholder:text-secondary-muted focus:outline-none focus:ring-2 focus:ring-tertiary-base/30 focus:border-tertiary-base transition-colors;
+  }
 }
