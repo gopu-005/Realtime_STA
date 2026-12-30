@@ -41,6 +41,19 @@ class Settings(BaseSettings):
     SVI_MODERATE_MAX: int = 49
     SVI_HIGH_MAX: int = 74
 
+    FIREBASE_ENABLED: bool = False
+    FIREBASE_CREDENTIALS_PATH: str = ""
+    FIREBASE_STORAGE_BUCKET: str = ""
+
+    @property
+    def firebase_credentials_abs_path(self) -> str:
+        if not self.FIREBASE_CREDENTIALS_PATH:
+            return ""
+        p = Path(self.FIREBASE_CREDENTIALS_PATH)
+        if not p.is_absolute():
+            p = BASE_DIR / p
+        return str(p)
+
     @property
     def cors_origins_list(self) -> List[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]

@@ -1,6 +1,7 @@
 from typing import Any, Dict, Optional
 from sqlalchemy.orm import Session
 from app.models.models import AuditLog
+from app.services.firebase_service import sync_document
 
 
 def log_audit_event(
@@ -23,4 +24,17 @@ def log_audit_event(
     db.add(entry)
     db.commit()
     db.refresh(entry)
+    sync_document(
+        "audit_logs",
+        str(entry.id),
+        {
+            "id": entry.id,
+            "user_id": entry.user_id,
+            "action": entry.action,
+            "resource_type": entry.resource_type,
+            "resource_id": entry.resource_id,
+            "details": entry.details or {},
+            "created_at": entry.created_at.isoformat() if entry.created_at else None,
+        },
+    )
     return entry

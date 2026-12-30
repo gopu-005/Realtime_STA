@@ -20,6 +20,7 @@ from app.schemas.schemas import ScreeningCreate, TextAnalysisRequest
 from app.security.crypto import decrypt_text, encrypt_text
 from app.security.deps import get_client_ip, get_optional_user, require_roles
 from app.services.audit_service import log_audit_event
+from app.services.firebase_service import sync_document, upload_audio_to_storage
 from app.services.screening_service import run_text_screening_pipeline, run_voice_screening_pipeline
 
 router = APIRouter(prefix="/api/screening", tags=["Screening"])
@@ -84,6 +85,20 @@ def create_screening_session(
         ip_address=get_client_ip(request),
     )
 
+    sync_document(
+        "screening_sessions",
+        session.session_code,
+        {
+            "session_id": session.id,
+            "session_code": session.session_code,
+            "complainant_reference": comp.reference_code,
+            "intake_channel": session.intake_channel,
+            "preferred_language": session.preferred_language,
+            "status": session.status,
+            "is_anonymous": comp.is_anonymous,
+        },
+    )
+
     return {
         "session_id": session.id,
         "session_code": session.session_code,
@@ -134,6 +149,16 @@ def submit_text_analysis(
         user_id=current_user.id if current_user else None,
         details={"risk_category": result["svi_assessment"]["risk_category"]},
         ip_address=get_client_ip(request),
+    )
+    sync_document(
+        "screening_sessions",
+        session.session_code,
+        {
+            "status": session.status,
+            "latest_svi_score": result["svi_assessment"].get("svi_score"),
+            "latest_risk_category": result["svi_assessment"].get("risk_category"),
+            "latest_modality": "text",
+        },
     )
     return result
 
@@ -194,6 +219,12 @@ async def submit_voice_analysis(
     db.commit()
     db.refresh(audio_rec)
 
+    firebase_uri = upload_audio_to_storage(
+        local_path=storage_path,
+        destination_blob=f"audio/{session.session_code}/{safe_name}",
+        content_type=file.content_type or "audio/wav",
+    )
+
     t0 = time.perf_counter()
     result = run_voice_screening_pipeline(
         db=db,
@@ -206,6 +237,8 @@ async def submit_voice_analysis(
         session.svi_assessments[-1].processing_time_ms = elapsed_ms
         db.commit()
     result["svi_assessment"]["processing_time_ms"] = elapsed_ms
+    if firebase_uri:
+        result["firebase_storage_uri"] = firebase_uri
 
     log_audit_event(
         db,
@@ -215,6 +248,18 @@ async def submit_voice_analysis(
         user_id=current_user.id if current_user else None,
         details={"risk_category": result["svi_assessment"]["risk_category"], "file_bytes": len(content)},
         ip_address=get_client_ip(request),
+    )
+    sync_document(
+        "screening_sessions",
+        session.session_code,
+        {
+            "status": session.status,
+            "latest_svi_score": result["svi_assessment"].get("svi_score"),
+            "latest_risk_category": result["svi_assessment"].get("risk_category"),
+            "latest_modality": "voice",
+            "audio_file": safe_name,
+            "firebase_storage_uri": firebase_uri,
+        },
     )
     return result
 

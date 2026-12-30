@@ -9,6 +9,7 @@ from app.api import ai_routes, analytics_admin, auth, cases_reviews, complainant
 from app.core.config import get_settings
 from app.database.seed import seed_database
 from app.database.session import Base, SessionLocal, engine
+from app.services.firebase_service import get_firebase_status
 import app.models  # noqa: F401
 
 settings = get_settings()
@@ -61,5 +62,6 @@ def health_check():
         "status": "healthy",
         "service": settings.APP_NAME,
         "environment": settings.APP_ENV,
+        "firebase": get_firebase_status(),
         "disclaimer": "Prototype screening & triage support system. Not clinically validated.",
     }

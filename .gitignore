@@ -23,6 +23,7 @@ frontend/.vite/
 !.env.example
 *.key
 *.pem
+*firebase-adminsdk*.json
 
 # Databases & Storage
 *.db

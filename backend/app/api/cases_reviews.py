@@ -15,6 +15,7 @@ from app.schemas.schemas import CaseAssignRequest, CaseStatusUpdate, ReviewCreat
 from app.security.crypto import decrypt_text
 from app.security.deps import get_client_ip, require_roles
 from app.services.audit_service import log_audit_event
+from app.services.firebase_service import sync_document
 
 router = APIRouter(prefix="/api", tags=["Cases & Professional Reviews"])
 
@@ -269,6 +270,11 @@ def update_case_status(
         details={"previous_status": prev, "new_status": payload.new_status},
         ip_address=get_client_ip(request),
     )
+    sync_document(
+        "screening_sessions",
+        s.session_code,
+        {"status": s.status, "status_reason": payload.reason},
+    )
     return {"session_id": s.id, "previous_status": prev, "new_status": s.status}
 
 
@@ -308,6 +314,15 @@ def assign_case(
         user_id=current_user.id,
         details={"assigned_to_user_id": assignee.id, "assignee_name": assignee.full_name},
         ip_address=get_client_ip(request),
+    )
+    sync_document(
+        "screening_sessions",
+        s.session_code,
+        {
+            "assigned_to_user_id": assignee.id,
+            "assigned_to_name": assignee.full_name,
+            "assignment_role": payload.assignment_role,
+        },
     )
     return {"message": "Case assigned.", "assigned_to": assignee.full_name}
 
@@ -379,6 +394,27 @@ def submit_professional_review(
             "final_risk": review.final_risk_category,
         },
         ip_address=get_client_ip(request),
+    )
+    sync_document(
+        "reviews",
+        str(review.id),
+        {
+            "review_id": review.id,
+            "session_id": s.id,
+            "session_code": s.session_code,
+            "reviewer_id": current_user.id,
+            "ai_risk_category": review.ai_risk_category,
+            "ai_svi_score": review.ai_svi_score,
+            "human_decision": review.human_decision,
+            "final_risk_category": review.final_risk_category,
+            "override_reason": review.override_reason,
+            "recommended_action": review.recommended_action,
+        },
+    )
+    sync_document(
+        "screening_sessions",
+        s.session_code,
+        {"status": s.status, "final_risk_category": review.final_risk_category},
     )
     return {"id": review.id, "session_id": s.id, "status": s.status, "final_risk_category": review.final_risk_category}
 
