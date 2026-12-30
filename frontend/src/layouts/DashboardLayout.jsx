@@ -43,22 +43,23 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div className="min-h-screen flex bg-gov-light">
-      {/* Sidebar */}
+    <div className="min-h-screen flex bg-primary-canvas text-secondary-body">
       <aside
-        className={`fixed inset-y-0 left-0 z-30 w-64 bg-gov-navy text-white transform transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 w-64 bg-primary-shell text-secondary-onShell transform transition-transform duration-200 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } flex flex-col`}
+        } flex flex-col border-r border-primary-shellHover`}
       >
-        <div className="p-4 border-b border-slate-700 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <ShieldCheck className="w-7 h-7 text-teal-400" />
+        <div className="p-5 border-b border-secondary-onShell/10 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-tertiary-accent/40 border border-secondary-onShell/15 flex items-center justify-center">
+              <ShieldCheck className="w-4 h-4 text-primary-surface" />
+            </div>
             <div>
-              <div className="font-bold text-sm tracking-wide">NHAA 14566</div>
-              <div className="text-[11px] text-slate-300">Trauma Screening Console</div>
+              <div className="font-heading font-semibold text-sm text-primary-surface tracking-wide">NHAA 14566</div>
+              <div className="text-[11px] text-secondary-onShellMuted">Trauma Screening Console</div>
             </div>
           </Link>
-          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-300">
+          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-secondary-onShellMuted hover:text-primary-surface">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -72,10 +73,10 @@ export default function DashboardLayout() {
                 to={item.to}
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition ${
+                  `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                     isActive
-                      ? 'bg-gov-teal text-white font-medium'
-                      : 'text-slate-200 hover:bg-slate-800'
+                      ? 'bg-tertiary-accent text-primary-surface font-medium shadow-sm'
+                      : 'text-secondary-onShellMuted hover:bg-primary-shellHover hover:text-primary-surface'
                   }`
                 }
               >
@@ -86,12 +87,12 @@ export default function DashboardLayout() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-700 text-xs">
-          <div className="font-medium text-white">{user?.full_name}</div>
-          <div className="text-teal-300 uppercase tracking-wider text-[10px] mt-0.5">{role}</div>
+        <div className="p-4 border-t border-secondary-onShell/10 text-xs">
+          <div className="font-medium text-primary-surface">{user?.full_name}</div>
+          <div className="text-secondary-onShellMuted uppercase tracking-wider text-[10px] mt-0.5">{role}</div>
           <button
             onClick={handleLogout}
-            className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+            className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-primary-shellHover hover:bg-tertiary-base text-secondary-onShell hover:text-primary-surface transition-colors"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
@@ -99,27 +100,26 @@ export default function DashboardLayout() {
         </div>
       </aside>
 
-      {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="bg-white border-b border-gov-border px-4 lg:px-6 py-3 flex items-center justify-between">
+        <header className="bg-primary-surface border-b border-primary-border px-4 lg:px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-1.5 rounded-md border border-slate-200 text-slate-700"
+              className="lg:hidden p-1.5 rounded-md border border-primary-border text-secondary-heading hover:bg-primary-subtle"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+            <div className="flex items-center gap-2 text-xs text-[#7C4A15] bg-[#FBF4E6] border border-[#EBD8B7] px-3 py-1.5 rounded-full">
               <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-              <span>Screening & Triage Aid Only — Mandatory Human Verification Required</span>
+              <span>Screening &amp; Triage Aid Only — Mandatory Human Verification Required</span>
             </div>
           </div>
-          <Link to="/resources" className="text-xs font-medium text-gov-blue hover:underline">
+          <Link to="/resources" className="text-xs font-medium text-tertiary-accent hover:underline shrink-0">
             Support Resources
           </Link>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6 overflow-x-hidden">
+        <main className="flex-1 p-4 lg:p-7 overflow-x-hidden">
           <Outlet />
         </main>
       </div>

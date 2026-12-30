@@ -1,12 +1,12 @@
 import React from 'react';
 
 const STYLES = {
-  Low: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  Moderate: 'bg-amber-100 text-amber-800 border-amber-200',
-  High: 'bg-orange-100 text-orange-800 border-orange-200',
-  Critical: 'bg-red-100 text-red-800 border-red-300 font-semibold',
-  'Insufficient Evidence': 'bg-slate-100 text-slate-700 border-slate-300',
-  Pending: 'bg-slate-100 text-slate-600 border-slate-200',
+  Low: 'bg-[#E8F3EE] text-[#1D5B43] border-[#C5E0D3]',
+  Moderate: 'bg-[#FBF3E2] text-[#855814] border-[#EAD5A8]',
+  High: 'bg-[#FCECE4] text-[#9C421C] border-[#F0C8B6]',
+  Critical: 'bg-[#FBE6E4] text-[#8E241C] border-[#EAB8B3] font-semibold',
+  'Insufficient Evidence': 'bg-primary-subtle text-secondary-body border-primary-border',
+  Pending: 'bg-primary-subtle text-secondary-muted border-primary-border',
 };
 
 export default function RiskBadge({ category }) {
