@@ -35,69 +35,67 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-6 bg-white rounded-xl border border-gov-border p-6 lg:p-8 shadow-sm space-y-5">
-      <div className="text-center space-y-1">
-        <div className="w-12 h-12 rounded-full bg-gov-navy/10 text-gov-navy flex items-center justify-center mx-auto">
+    <div className="max-w-md mx-auto mt-6 surface-card p-6 lg:p-8 space-y-5">
+      <div className="text-center space-y-1.5">
+        <div className="w-12 h-12 rounded-full bg-primary-shell/10 text-primary-shell flex items-center justify-center mx-auto">
           <ShieldCheck className="w-6 h-6" />
         </div>
-        <h2 className="text-xl font-bold text-gov-navy">Authorized Staff Login</h2>
-        <p className="text-xs text-slate-500">NHAA 14566 Screening & Case Management Console</p>
+        <h2 className="font-heading text-xl font-bold text-secondary-heading">Authorized Staff Login</h2>
+        <p className="text-xs text-secondary-muted">NHAA 14566 Screening &amp; Case Management Console</p>
       </div>
 
-      {error && <div className="p-2.5 rounded bg-red-50 border border-red-200 text-red-700 text-xs">{error}</div>}
+      {error && (
+        <div className="p-2.5 rounded-lg bg-[#FBE6E4] border border-[#EAB8B3] text-[#8E241C] text-xs">{error}</div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-slate-700 mb-1">Username</label>
+          <label className="block text-xs font-medium text-secondary-heading mb-1.5">Username</label>
           <input
             type="text"
             required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gov-teal"
+            className="input-field"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-700 mb-1">Password</label>
+          <label className="block text-xs font-medium text-secondary-heading mb-1.5">Password</label>
           <input
             type="password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gov-teal"
+            className="input-field"
           />
         </div>
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full flex items-center justify-center gap-2 bg-gov-navy hover:bg-gov-blue text-white font-medium text-sm py-2.5 rounded-lg transition disabled:opacity-50"
-        >
+        <button type="submit" disabled={loading} className="btn-tertiary w-full">
           <Lock className="w-4 h-4" />
           <span>{loading ? 'Signing in...' : 'Sign In'}</span>
         </button>
       </form>
 
-      <div className="border-t border-slate-200 pt-4">
-        <div className="text-[11px] text-slate-500 mb-2 font-medium">Prototype Demo Accounts (Synthetic):</div>
+      <div className="border-t border-primary-border pt-4">
+        <div className="text-[11px] text-secondary-muted mb-2 font-medium">Prototype Demo Accounts (Synthetic):</div>
         <div className="grid grid-cols-3 gap-2 text-[11px]">
           <button
             type="button"
             onClick={() => fillDemo('admin', 'Admin@14566!')}
-            className="px-2 py-1.5 rounded border border-slate-200 hover:bg-slate-50 text-slate-700"
+            className="btn-secondary-outline py-1.5 text-xs"
           >
             Admin
           </button>
           <button
             type="button"
             onClick={() => fillDemo('officer1', 'Officer@14566!')}
-            className="px-2 py-1.5 rounded border border-slate-200 hover:bg-slate-50 text-slate-700"
+            className="btn-secondary-outline py-1.5 text-xs"
           >
             Officer
           </button>
           <button
             type="button"
             onClick={() => fillDemo('counsellor1', 'Counsellor@14566!')}
-            className="px-2 py-1.5 rounded border border-slate-200 hover:bg-slate-50 text-slate-700"
+            className="btn-secondary-outline py-1.5 text-xs"
           >
             Counsellor
           </button>

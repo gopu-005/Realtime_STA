@@ -12,22 +12,22 @@ const HELPLINES = [
 export default function SupportResourcesPage() {
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gov-border p-6 shadow-sm">
-        <h2 className="text-xl font-bold text-gov-navy">Verified Support & Emergency Resources</h2>
-        <p className="text-sm text-slate-600 mt-1">
+      <div className="surface-card p-6 lg:p-8">
+        <h2 className="font-heading text-xl font-bold text-secondary-heading">Verified Support &amp; Emergency Resources</h2>
+        <p className="text-sm text-secondary-body mt-1">
           If you or someone you know is in immediate danger, please contact these official 24x7 helplines directly.
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
           {HELPLINES.map((h) => {
             const Icon = h.icon;
             return (
-              <div key={h.number} className="p-4 rounded-lg border border-slate-200 bg-slate-50 space-y-2">
+              <div key={h.number} className="p-4 rounded-lg border border-primary-border bg-primary-canvas space-y-2">
                 <div className="flex items-center justify-between">
-                  <Icon className="w-5 h-5 text-gov-teal" />
-                  <span className="text-lg font-bold text-gov-navy">{h.number}</span>
+                  <Icon className="w-5 h-5 text-tertiary-accent" />
+                  <span className="font-mono text-lg font-bold text-tertiary-base">{h.number}</span>
                 </div>
-                <div className="font-semibold text-sm text-slate-900">{h.name}</div>
-                <p className="text-xs text-slate-600">{h.desc}</p>
+                <div className="font-semibold text-sm text-secondary-heading">{h.name}</div>
+                <p className="text-xs text-secondary-body leading-relaxed">{h.desc}</p>
               </div>
             );
           })}

@@ -18,20 +18,20 @@ export default function SettingsPage() {
   return (
     <div className="max-w-3xl space-y-5">
       <div>
-        <h2 className="text-xl font-bold text-gov-navy">System & SVI Threshold Settings</h2>
-        <p className="text-xs text-slate-500">
+        <h2 className="font-heading text-xl font-bold text-secondary-heading">System &amp; SVI Threshold Settings</h2>
+        <p className="text-xs text-secondary-muted mt-0.5">
           Configure prototype SVI risk bands and retention policies. Changes are audit-logged.
         </p>
       </div>
 
-      {msg && <div className="p-3 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">{msg}</div>}
+      {msg && <div className="p-3 rounded-lg bg-[#E8F3EE] border border-[#C5E0D3] text-[#1D5B43] text-xs">{msg}</div>}
 
-      <div className="bg-white rounded-xl border border-gov-border p-5 shadow-sm divide-y divide-slate-100">
+      <div className="surface-card p-5 divide-y divide-primary-border">
         {settings.map((s) => (
-          <div key={s.key} className="py-3.5 flex flex-wrap items-center justify-between gap-4">
+          <div key={s.key} className="py-4 flex flex-wrap items-center justify-between gap-4">
             <div className="max-w-md">
-              <div className="text-sm font-semibold text-gov-navy">{s.key}</div>
-              <div className="text-xs text-slate-500">{s.description}</div>
+              <div className="font-mono text-sm font-semibold text-secondary-heading">{s.key}</div>
+              <div className="text-xs text-secondary-muted mt-0.5">{s.description}</div>
             </div>
             <div className="flex items-center gap-2">
               <input
@@ -40,12 +40,9 @@ export default function SettingsPage() {
                 onChange={(e) =>
                   setSettings((prev) => prev.map((x) => (x.key === s.key ? { ...x, value: e.target.value } : x)))
                 }
-                className="w-28 rounded border border-slate-300 px-2.5 py-1.5 text-xs"
+                className="input-field w-28 py-1.5 text-xs font-mono"
               />
-              <button
-                onClick={() => handleSave(s.key, s.value)}
-                className="px-3 py-1.5 rounded bg-gov-navy text-white text-xs font-medium"
-              >
+              <button onClick={() => handleSave(s.key, s.value)} className="btn-tertiary py-1.5 px-3 text-xs">
                 Save
               </button>
             </div>

@@ -57,30 +57,32 @@ export default function NewScreeningPage() {
   };
 
   return (
-    <div className="max-w-2xl bg-white rounded-xl border border-gov-border p-6 shadow-sm space-y-5">
-      <div className="flex items-center gap-2.5 border-b border-slate-200 pb-3">
-        <PlusCircle className="w-6 h-6 text-gov-teal" />
+    <div className="max-w-2xl surface-card p-6 lg:p-8 space-y-5">
+      <div className="flex items-center gap-2.5 border-b border-primary-border pb-3">
+        <PlusCircle className="w-6 h-6 text-tertiary-accent" />
         <div>
-          <h2 className="text-lg font-bold text-gov-navy">New Officer-Assisted Screening Session</h2>
-          <p className="text-xs text-slate-500">Register complainant details, verify consent, and launch AI triage.</p>
+          <h2 className="font-heading text-lg font-bold text-secondary-heading">New Officer-Assisted Screening Session</h2>
+          <p className="text-xs text-secondary-muted">Register complainant details, verify consent, and launch AI triage.</p>
         </div>
       </div>
 
-      {error && <div className="p-3 rounded bg-red-50 border border-red-200 text-red-700 text-xs">{error}</div>}
+      {error && (
+        <div className="p-3 rounded-lg bg-[#FBE6E4] border border-[#EAB8B3] text-[#8E241C] text-xs">{error}</div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Intake Channel</label>
-            <select value={channel} onChange={(e) => setChannel(e.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            <label className="block text-xs font-medium text-secondary-heading mb-1.5">Intake Channel</label>
+            <select value={channel} onChange={(e) => setChannel(e.target.value)} className="input-field">
               <option value="helpline_call">Helpline Call (14566)</option>
               <option value="walk_in">Walk-in Desk</option>
               <option value="web_portal">Web / Chat Referral</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Preferred Language</label>
-            <select value={language} onChange={(e) => setLanguage(e.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            <label className="block text-xs font-medium text-secondary-heading mb-1.5">Preferred Language</label>
+            <select value={language} onChange={(e) => setLanguage(e.target.value)} className="input-field">
               <option value="en">English</option>
               <option value="hi">Hindi (हिन्दी)</option>
               <option value="ta">Tamil (தமிழ்)</option>
@@ -91,54 +93,50 @@ export default function NewScreeningPage() {
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-xs text-slate-700">
-          <input type="checkbox" checked={isAnonymous} onChange={(e) => setIsAnonymous(e.target.checked)} />
+        <label className="flex items-center gap-2 text-xs text-secondary-body">
+          <input type="checkbox" checked={isAnonymous} onChange={(e) => setIsAnonymous(e.target.checked)} className="rounded border-primary-border text-tertiary-base" />
           <span>Anonymous complainant (do not store name/contact)</span>
         </label>
 
         {!isAnonymous && (
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Complainant Name</label>
-              <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <label className="block text-xs font-medium text-secondary-heading mb-1.5">Complainant Name</label>
+              <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="input-field" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Contact Phone / Email</label>
-              <input type="text" value={contact} onChange={(e) => setContact(e.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <label className="block text-xs font-medium text-secondary-heading mb-1.5">Contact Phone / Email</label>
+              <input type="text" value={contact} onChange={(e) => setContact(e.target.value)} className="input-field" />
             </div>
           </div>
         )}
 
-        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-2 text-xs">
-          <label className="flex items-center gap-2 font-medium text-slate-800">
-            <input type="checkbox" checked={consentGiven} onChange={(e) => setConsentGiven(e.target.checked)} />
-            <span>Complainant gave explicit informed consent for AI screening & human review</span>
+        <div className="bg-primary-canvas border border-primary-border rounded-lg p-3.5 space-y-2 text-xs">
+          <label className="flex items-center gap-2 font-medium text-secondary-heading">
+            <input type="checkbox" checked={consentGiven} onChange={(e) => setConsentGiven(e.target.checked)} className="rounded border-primary-border text-tertiary-base" />
+            <span>Complainant gave explicit informed consent for AI screening &amp; human review</span>
           </label>
-          <label className="flex items-center gap-2 text-slate-700 pl-5">
-            <input type="checkbox" checked={consentVoice} onChange={(e) => setConsentVoice(e.target.checked)} />
+          <label className="flex items-center gap-2 text-secondary-body pl-5">
+            <input type="checkbox" checked={consentVoice} onChange={(e) => setConsentVoice(e.target.checked)} className="rounded border-primary-border text-tertiary-base" />
             <span>Consent includes voice recording / acoustic screening</span>
           </label>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700 mb-1">Initial Screening Modality</label>
-          <div className="flex gap-4 text-sm">
-            <label className="flex items-center gap-1.5">
-              <input type="radio" name="mode" checked={mode === 'text'} onChange={() => setMode('text')} />
+          <label className="block text-xs font-medium text-secondary-heading mb-1.5">Initial Screening Modality</label>
+          <div className="flex gap-5 text-sm text-secondary-heading">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="mode" checked={mode === 'text'} onChange={() => setMode('text')} className="text-tertiary-base" />
               <span>Text Narrative</span>
             </label>
-            <label className="flex items-center gap-1.5">
-              <input type="radio" name="mode" checked={mode === 'voice'} onChange={() => setMode('voice')} />
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="mode" checked={mode === 'voice'} onChange={() => setMode('voice')} className="text-tertiary-base" />
               <span>Voice / Audio</span>
             </label>
           </div>
         </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-gov-navy hover:bg-gov-blue text-white text-sm font-medium px-5 py-2.5 rounded-lg transition disabled:opacity-50"
-        >
+        <button type="submit" disabled={loading} className="btn-tertiary">
           {loading ? 'Creating Session...' : 'Start Screening Session'}
         </button>
       </form>
