@@ -7,7 +7,7 @@ export default function ProtectedRoute({ children, allowedRoles }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-slate-600 text-sm">
+      <div className="min-h-screen flex items-center justify-center bg-primary-canvas text-secondary-muted text-sm">
         Verifying session...
       </div>
     );
