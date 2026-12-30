@@ -18,71 +18,71 @@ export default function CounsellorDashboardPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="p-8 text-center text-sm text-slate-500">Loading counsellor review queue...</div>;
+  if (loading) return <div className="p-8 text-center text-sm text-secondary-muted">Loading counsellor review queue...</div>;
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-gov-navy">Counsellor Human-Review Queue</h2>
-        <p className="text-xs text-slate-500">
+        <h2 className="font-heading text-xl font-bold text-secondary-heading">Counsellor Human-Review Queue</h2>
+        <p className="text-xs text-secondary-muted mt-0.5">
           Verify AI-generated indicators, override if needed with clinical rationale, and record support actions.
         </p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white rounded-xl border border-gov-border p-4">
-          <div className="text-xs text-slate-500">Awaiting Human Review</div>
-          <div className="text-2xl font-bold text-amber-700 mt-1">{pending.length}</div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div className="surface-card p-4">
+          <div className="text-xs text-secondary-muted">Awaiting Human Review</div>
+          <div className="font-mono text-2xl font-bold text-[#855814] mt-1.5">{pending.length}</div>
         </div>
-        <div className="bg-white rounded-xl border border-gov-border p-4">
-          <div className="text-xs text-slate-500">Completed Reviews</div>
-          <div className="text-2xl font-bold text-emerald-700 mt-1">{stats?.completed_reviews ?? 0}</div>
+        <div className="surface-card p-4">
+          <div className="text-xs text-secondary-muted">Completed Reviews</div>
+          <div className="font-mono text-2xl font-bold text-[#1D5B43] mt-1.5">{stats?.completed_reviews ?? 0}</div>
         </div>
-        <div className="bg-white rounded-xl border border-gov-border p-4">
-          <div className="text-xs text-slate-500">Critical Cases</div>
-          <div className="text-2xl font-bold text-red-700 mt-1">{stats?.critical_risk ?? 0}</div>
+        <div className="surface-card p-4">
+          <div className="text-xs text-secondary-muted">Critical Cases</div>
+          <div className="font-mono text-2xl font-bold text-[#8E241C] mt-1.5">{stats?.critical_risk ?? 0}</div>
         </div>
-        <div className="bg-white rounded-xl border border-gov-border p-4">
-          <div className="text-xs text-slate-500">High Risk Cases</div>
-          <div className="text-2xl font-bold text-orange-600 mt-1">{stats?.high_risk ?? 0}</div>
+        <div className="surface-card p-4">
+          <div className="text-xs text-secondary-muted">High Risk Cases</div>
+          <div className="font-mono text-2xl font-bold text-tertiary-base mt-1.5">{stats?.high_risk ?? 0}</div>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-gov-border p-5 shadow-sm">
+      <div className="surface-card p-5">
         <div className="flex items-center gap-2 mb-4">
-          <ClipboardCheck className="w-5 h-5 text-gov-teal" />
-          <h3 className="text-sm font-semibold text-gov-navy">Cases Awaiting Action</h3>
+          <ClipboardCheck className="w-5 h-5 text-tertiary-accent" />
+          <h3 className="text-sm font-semibold text-secondary-heading">Cases Awaiting Action</h3>
         </div>
         {pending.length === 0 ? (
-          <div className="text-xs text-slate-500 py-8 text-center">No cases currently awaiting human review.</div>
+          <div className="text-xs text-secondary-muted py-8 text-center">No cases currently awaiting human review.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+              <thead className="bg-primary-subtle text-secondary-heading border-b border-primary-border">
                 <tr>
-                  <th className="py-2.5 px-3">Session Code</th>
-                  <th className="py-2.5 px-3">Priority</th>
-                  <th className="py-2.5 px-3">SVI Score</th>
-                  <th className="py-2.5 px-3">AI Risk</th>
-                  <th className="py-2.5 px-3">Assigned To</th>
-                  <th className="py-2.5 px-3">Action</th>
+                  <th className="py-2.5 px-3 font-semibold">Session Code</th>
+                  <th className="py-2.5 px-3 font-semibold">Priority</th>
+                  <th className="py-2.5 px-3 font-semibold">SVI Score</th>
+                  <th className="py-2.5 px-3 font-semibold">AI Risk</th>
+                  <th className="py-2.5 px-3 font-semibold">Assigned To</th>
+                  <th className="py-2.5 px-3 font-semibold">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-primary-border">
                 {pending.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-50">
-                    <td className="py-2.5 px-3 font-medium text-gov-navy flex items-center gap-1.5">
-                      {c.immediate_safety_flag && <ShieldAlert className="w-4 h-4 text-red-600" />}
+                  <tr key={c.id} className="hover:bg-primary-canvas transition-colors">
+                    <td className="py-2.5 px-3 font-mono font-medium text-secondary-heading flex items-center gap-1.5">
+                      {c.immediate_safety_flag && <ShieldAlert className="w-4 h-4 text-[#8E241C]" />}
                       <span>{c.session_code}</span>
                     </td>
                     <td className="py-2.5 px-3 uppercase font-semibold">{c.priority_level}</td>
-                    <td className="py-2.5 px-3">{c.svi_score !== null ? c.svi_score : '—'}</td>
+                    <td className="py-2.5 px-3 font-mono">{c.svi_score !== null ? c.svi_score : '—'}</td>
                     <td className="py-2.5 px-3"><RiskBadge category={c.ai_risk_category} /></td>
                     <td className="py-2.5 px-3">{c.assigned_to || 'Unassigned'}</td>
                     <td className="py-2.5 px-3">
                       <Link
                         to={`/dashboard/cases/${c.id}`}
-                        className="px-3 py-1 rounded bg-gov-navy text-white hover:bg-gov-blue inline-block"
+                        className="px-3 py-1.5 rounded-lg bg-tertiary-base hover:bg-tertiary-hover text-primary-surface font-medium inline-block transition-colors"
                       >
                         Review Case
                       </Link>
